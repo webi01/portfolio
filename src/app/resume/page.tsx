@@ -13,7 +13,7 @@ const printStyles = `
   }
 `;
 
-const strip = (url: string) => url.replace(/^https?:\/\//, "").replace(/\/$/, "");
+const strip = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
 
 const contact = [
   { label: links.email, href: `mailto:${links.email}` },
@@ -21,7 +21,6 @@ const contact = [
   { label: strip(links.github), href: links.github },
   { label: strip(links.linkedin), href: links.linkedin },
   { label: strip(links.telegram), href: links.telegram },
-  { label: strip(links.leetcode), href: links.leetcode },
 ];
 
 const experience = [

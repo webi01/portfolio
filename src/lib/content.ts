@@ -148,7 +148,7 @@ export const education = [
     date: "2024",
     honor: null,
     description:
-      "Intensive, interview-focused training in data structures and algorithms — daily LeetCode, complexity analysis, and clean implementation under time pressure.",
+      "Intensive, interview-focused training in data structures and algorithms — daily problem solving, complexity analysis, and clean implementation under time pressure.",
   },
   {
     degree: "Full Stack Software Engineering",

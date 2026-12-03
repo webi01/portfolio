@@ -9,7 +9,6 @@ const socials = [
   { label: "GitHub", href: links.github },
   { label: "LinkedIn", href: links.linkedin },
   { label: "Telegram", href: links.telegram },
-  { label: "LeetCode", href: links.leetcode },
 ]
 
 export function ContactSection() {

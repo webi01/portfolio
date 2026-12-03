@@ -51,8 +51,7 @@ export function AboutSection() {
               </p>
               <p>
                 My work spans human-state platforms, B2B marketplaces, AI tooling, and
-                consumer apps. Outside of work I explore new tech, contribute to open source,
-                and keep my problem-solving sharp on LeetCode.
+                consumer apps. Outside of work I explore new tech and contribute to open source.
               </p>
             </div>
 

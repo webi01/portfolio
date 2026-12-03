@@ -16,7 +16,7 @@ export default function Home() {
     "@type": "Person",
     "name": "Webi Muleta",
     "url": siteUrl,
-    "sameAs": [links.github, links.linkedin, links.telegram, links.leetcode],
+    "sameAs": [links.github, links.linkedin, links.telegram],
     "jobTitle": "Full Stack Developer",
     "worksFor": {
       "@type": "Organization",
