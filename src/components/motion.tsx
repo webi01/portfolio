@@ -41,7 +41,7 @@ export function RevealText({
 }) {
   const ref = React.useRef<HTMLElement>(null)
   const inView = useInView(ref, { once, margin: "-10% 0px" })
-  const show = immediate || inView
+  const show = inView
   const step = stagger ?? (by === "letter" ? 0.035 : 0.06)
 
   const words = text.split(" ")
@@ -57,6 +57,12 @@ export function RevealText({
               const d = delay + i++ * step
               return (
                 <span key={c} className="inline-block overflow-hidden align-bottom pb-[0.08em] -mb-[0.08em]">
+                  {immediate ? (
+                    // CSS-driven so it plays before hydration (see .css-reveal-up)
+                    <span className="css-reveal-up" style={{ animationDelay: `${d}s` }}>
+                      {chunk}
+                    </span>
+                  ) : (
                   <motion.span
                     className="inline-block will-change-transform"
                     initial={{ y: "110%" }}
@@ -65,6 +71,7 @@ export function RevealText({
                   >
                     {chunk}
                   </motion.span>
+                  )}
                 </span>
               )
             })}

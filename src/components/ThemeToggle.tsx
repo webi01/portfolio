@@ -1,9 +1,12 @@
 "use client"
 
+import { useSyncExternalStore } from "react"
 import { Moon, Sun } from "lucide-react"
 import { useTheme } from "next-themes"
 import { flushSync } from "react-dom"
 import { cn } from "@/lib/utils"
+
+const noop = () => () => {}
 
 type ViewTransitionDoc = Document & {
   startViewTransition?: (cb: () => void) => { ready: Promise<void> }
@@ -11,6 +14,8 @@ type ViewTransitionDoc = Document & {
 
 export function ThemeToggle({ className }: { className?: string }) {
   const { setTheme, resolvedTheme } = useTheme()
+  // The server can't know the visitor's theme, so the label waits until the browser has it
+  const mounted = useSyncExternalStore(noop, () => true, () => false)
   const isDark = resolvedTheme === "dark"
 
   const toggle = (e: React.MouseEvent<HTMLButtonElement>) => {
@@ -43,7 +48,7 @@ export function ThemeToggle({ className }: { className?: string }) {
     <button
       type="button"
       onClick={toggle}
-      aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+      aria-label={!mounted ? "Toggle theme" : isDark ? "Switch to light mode" : "Switch to dark mode"}
       className={cn(
         "relative inline-flex h-10 w-10 items-center justify-center rounded-full transition-colors hover:bg-current/10",
         className

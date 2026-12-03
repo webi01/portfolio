@@ -107,6 +107,8 @@
 
   html {
     scroll-behavior: smooth;
+    /* The hero's scroll effect measures against the root; it must not be position: static */
+    position: relative;
   }
 
   body {
@@ -150,6 +152,27 @@ html.lenis {
   mix-blend-mode: normal;
 }
 
+
+/*
+ * First-screen entrance animations run in CSS, not JS, so the hero starts
+ * animating as soon as the HTML arrives instead of waiting for hydration.
+ */
+@keyframes reveal-up {
+  from { transform: translateY(110%); }
+  to { transform: translateY(0); }
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(var(--fade-y, 16px)); }
+  to { opacity: 1; transform: none; }
+}
+.css-reveal-up {
+  display: inline-block;
+  animation: reveal-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.css-fade-up {
+  animation: fade-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -160,5 +183,9 @@ html.lenis {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+  .css-reveal-up,
+  .css-fade-up {
+    animation-delay: 0s !important;
   }
 }

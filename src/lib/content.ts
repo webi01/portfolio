@@ -7,7 +7,7 @@ export type Project = {
   tag: string
   stack: string[]
   liveUrl: string
-  /** Screenshot path; when absent a solid brand panel is drawn */
+  /** Screenshot path; when absent (or it fails to load) a solid brand panel is drawn */
   image?: string
   panel?: { bg: string; fg: string }
   company?: string
@@ -24,6 +24,7 @@ export const projects: Project[] = [
     tag: "Human-state",
     stack: ["Next.js", "TypeScript", "Tailwind CSS"],
     liveUrl: "https://synheart.ai",
+    image: "/images/synheart.png",
     panel: { bg: "#5B3DF5", fg: "#FFFFFF" },
     links: [{ label: "synheart.ai", href: "https://synheart.ai" }],
   },
@@ -36,6 +37,7 @@ export const projects: Project[] = [
     tag: "Dashboard",
     stack: ["Next.js", "TypeScript", "Tailwind CSS"],
     liveUrl: "https://platform.synheart.ai",
+    image: "/images/synheart-platform.png",
     panel: { bg: "#C6F432", fg: "#111111" },
     links: [{ label: "platform.synheart.ai", href: "https://platform.synheart.ai" }],
   },
@@ -48,6 +50,7 @@ export const projects: Project[] = [
     tag: "Site + app",
     stack: ["Next.js", "TypeScript", "Tailwind CSS"],
     liveUrl: "https://synapse.work",
+    image: "/images/synapse.png",
     panel: { bg: "#111111", fg: "#FFF4E6" },
     links: [
       { label: "synapse.work", href: "https://synapse.work" },

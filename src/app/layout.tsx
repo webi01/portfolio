@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Bricolage_Grotesque, Inter } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
-import { siteUrl } from "@/lib/site";
+import { siteDescription, siteUrl } from "@/lib/site";
 import { SmoothScroll } from "@/components/SmoothScroll";
 
 const bricolage = Bricolage_Grotesque({
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     default: "Webi Muleta | Full Stack Developer",
     template: "%s | Webi Muleta"
   },
-  description: "Full Stack Developer specializing in React, Next.js, and building impactful digital products.",
+  description: siteDescription,
   keywords: ["Full Stack Developer", "React", "Next.js", "TypeScript", "Tailwind CSS", "Web Development", "Portfolio", "Webi Muleta"],
   authors: [{ name: "Webi Muleta", url: siteUrl }],
   creator: "Webi Muleta",
@@ -33,14 +33,13 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: siteUrl,
     title: "Webi Muleta | Full Stack Developer",
-    description: "Full Stack Developer specializing in React, Next.js, and building impactful digital products.",
+    description: siteDescription,
     siteName: "Webi Muleta",
   },
   twitter: {
     card: "summary_large_image",
     title: "Webi Muleta | Full Stack Developer",
-    description: "Full Stack Developer specializing in React, Next.js, and building impactful digital products.",
-    creator: "@dirac1235",
+    description: siteDescription,
   },
 };
 
@@ -59,6 +58,12 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={`${bricolage.variable} ${inter.variable} antialiased`}>
+        {/* Scroll reveals start hidden via inline styles that only JS undoes; without JS, show everything */}
+        <noscript
+          dangerouslySetInnerHTML={{
+            __html: `<style>[style*="opacity:0"]{opacity:1!important}[style*="transform:translate"],[style*="transform:scale"]{transform:none!important}[style*="clip-path:inset"]{clip-path:none!important}</style>`,
+          }}
+        />
         <ThemeProvider
           attribute="class"
           defaultTheme="light"

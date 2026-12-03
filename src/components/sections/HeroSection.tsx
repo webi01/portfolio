@@ -3,7 +3,7 @@
 import { useRef } from "react"
 import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion"
 import { ArrowDown, ArrowUpRight } from "lucide-react"
-import { Magnetic, Marquee, RevealText, ease } from "@/components/motion"
+import { Magnetic, Marquee, RevealText } from "@/components/motion"
 
 const tickerItems = [
   "Full stack developer",
@@ -30,14 +30,12 @@ export function HeroSection() {
           style={{ opacity: fade }}
           className="mx-auto max-w-7xl px-5 sm:px-8 pt-28 pb-14 sm:pt-36 sm:pb-20 lg:min-h-[88vh] lg:flex lg:flex-col lg:justify-end"
         >
-          <motion.a
+          <a
             href="https://synheart.ai"
             target="_blank"
             rel="noopener noreferrer"
-            initial={{ opacity: 0, y: 16, scale: 0.96 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: 0.7, delay: 0.7, ease }}
-            className="inline-flex w-fit items-center gap-2 rounded-full bg-ink px-4 py-2 text-sm font-medium text-cream hover:gap-3 transition-[gap]"
+            style={{ animationDelay: "0.7s" }}
+            className="css-fade-up inline-flex w-fit items-center gap-2 rounded-full bg-ink px-4 py-2 text-sm font-medium text-cream hover:gap-3 transition-[gap]"
           >
             <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-lime opacity-75" />
@@ -45,7 +43,7 @@ export function HeroSection() {
             </span>
             Now building at Synheart
             <ArrowUpRight className="h-3.5 w-3.5" />
-          </motion.a>
+          </a>
 
           <motion.h1
             style={{ y: nameY }}
@@ -64,11 +62,9 @@ export function HeroSection() {
               text="Full stack developer making bold, fast web products — from the API to the last pixel of the UI."
               className="max-w-xl font-display text-xl sm:text-2xl font-medium leading-snug"
             />
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 1.05, ease }}
-              className="flex flex-wrap gap-3"
+            <div
+              style={{ animationDelay: "1.05s", ["--fade-y" as string]: "20px" }}
+              className="css-fade-up flex flex-wrap gap-3"
             >
               <Magnetic>
                 <a
@@ -90,7 +86,7 @@ export function HeroSection() {
                   <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </a>
               </Magnetic>
-            </motion.div>
+            </div>
           </div>
         </motion.div>
       </section>
